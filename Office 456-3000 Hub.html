@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alice Office 456 - Hub Premium</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Thème Bleu Paris */
+      --bleu-paris-deep: #162130;
+      --bleu-paris-main: #1f2d40;
+      --bleu-paris-light: #2c3e50;
+      --accent-color: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sidebar-width: 280px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+    }
+
+    /* BARRE LATÉRALE DESIGN PREMIUM */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, var(--bleu-paris-deep) 0%, var(--bleu-paris-main) 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 100;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(var(--sidebar-width) * -1);
+      opacity: 0;
+    }
+
+    .brand {
+      padding: 30px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .collapse-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 10px 16px;
+      flex: 1;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin: 20px 12px 10px;
+      font-weight: 600;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      transform: translateX(4px);
+    }
+
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent-color);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      height: 20px;
+      width: 4px;
+      background: var(--accent-color);
+      border-radius: 0 4px 4px 0;
+      box-shadow: 2px 0 10px var(--accent-glow);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    /* Pied de la barre (Profil mis à jour) */
+    .sidebar-footer {
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bleu-paris-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent-color);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .user-info {
+      font-size: 13px;
+    }
+
+    .user-name {
+      display: block;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .user-status {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Bouton d'ouverture flottant */
+    .toggle-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      z-index: 1000;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar.collapsed ~ .toggle-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.1) rotate(5deg);
+      background: #2563eb;
+    }
+
+    /* Zone de contenu */
+    .content-area {
+      flex: 1;
+      position: relative;
+      background-color: #0f172a;
+    }
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: white;
+    }
+
+    iframe.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-text">
+        <div class="brand-icon">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span>Office 456 Hub</span>
+      </div>
+      <button class="collapse-btn" onclick="toggleSidebar()" title="Masquer le menu">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </div>
+
+    <div class="nav-label">Applications</div>
+    <ul class="nav-list">
+      <li class="nav-item active" onclick="switchApp('doc', this)">
+        <i class="fa-solid fa-file-lines nav-icon"></i> Document 3000
+      </li>
+      <li class="nav-item" onclick="switchApp('slides', this)">
+        <i class="fa-solid fa-file-powerpoint nav-icon"></i> Slides 3000
+      </li>
+      <li class="nav-item" onclick="switchApp('paint', this)">
+        <i class="fa-solid fa-palette nav-icon"></i> Painting Office
+      </li>
+      <li class="nav-item" onclick="switchApp('spreadsheet', this)">
+        <i class="fa-solid fa-file-excel nav-icon"></i> Spreadsheet Office
+      </li>
+      <li class="nav-item" onclick="switchApp('calcul', this)">
+        <i class="fa-solid fa-calculator nav-icon"></i> Calculatrice
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="avatar">U</div>
+      <div class="user-info">
+        <span class="user-name">User Inconnu</span>
+        <span class="user-status"><i class="fa-solid fa-circle" style="color: #22c55e; font-size: 8px;"></i> En ligne</span>
+      </div>
+    </div>
+  </nav>
+
+  <button class="toggle-btn" onclick="toggleSidebar()" title="Afficher le menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <main class="content-area">
+    <iframe id="app-doc" src="file:///D:/Expos%C3%A9%20Ecole/Office/3000%20Office%20(Mise%20%C3%A0%20jour%20juin%202026)/Alice%20Document%203000%20Office/Alice%20Document%203000%20Office%20premium%20.html" class="active"></iframe>
+    <iframe id="app-slides" src="file:///D:/Expos%C3%A9%20Ecole/Office/3000%20Office%20(Mise%20%C3%A0%20jour%20juin%202026)/Alice%20Slides%203000%20Office%20.html"></iframe>
+    <iframe id="app-paint" src="file:///D:/Expos%C3%A9%20Ecole/Office/3000%20Office%20(Mise%20%C3%A0%20jour%20juin%202026)/Alice%20Paint%203000%20Office%20.html"></iframe>
+    <iframe id="app-spreadsheet" src="file:///C:/Users/moham/Videos/Office%20456/Office%20456/Version%20mise%20%C3%A0%20jour%20(v.2)/Alice%20Spreadsheet%20Office%20456.html"></iframe>
+    <iframe id="app-calcul" src="file:///C:/Users/moham/Videos/Office%20456/Office%20456/Version%20mise%20%C3%A0%20jour%20(v.2)/Alice%20Calcul%20Office%20456.html"></iframe>
+  </main>
+
+  <script>
+    function switchApp(appId, btnElement) {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      btnElement.classList.add('active');
+
+      document.querySelectorAll('iframe').forEach(iframe => {
+        iframe.classList.remove('active');
+      });
+      document.getElementById('app-' + appId).classList.add('active');
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+  </script>
+
+</body>
+</html>
